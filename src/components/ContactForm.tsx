@@ -31,7 +31,7 @@ const ContactForm: React.FC = () => {
     try {
       setStatus({ type: 'loading', message: 'Sending message...' });
 
-      const response = await fetch('https://backend-portfolio-8n96.onrender.com/api/contact', {
+      const response = await fetch('https://asmaessafi.onrender.com/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
