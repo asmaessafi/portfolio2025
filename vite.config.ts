@@ -12,21 +12,11 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: true,
   },
-  // server: {
-  //   proxy: {
-  //     '/api': {
-  //       target: 'http://localhost:3000',
-  //       changeOrigin: true,
-  //       rewrite: (path) => path.replace(/^\/api/, ''),
-  //     },
-  //   },
-  // },
   server: {
     proxy: {
-      '/projects': {
-        target: 'http://localhost:5173',
+      '/api': {
+        target: 'http://localhost:5000',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/projects/, ''),
       },
     },
   },

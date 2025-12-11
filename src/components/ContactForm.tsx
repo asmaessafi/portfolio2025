@@ -30,8 +30,9 @@ const ContactForm: React.FC = () => {
 
     try {
       setStatus({ type: 'loading', message: 'Sending message...' });
+      // https://asmaessafi.onrender.com/api/contact
 
-      const response = await fetch('https://asmaessafi.onrender.com/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -57,19 +58,19 @@ const ContactForm: React.FC = () => {
     } catch (error) {
       console.error('Error sending message:', error);
 
-      // Simulate successful submission for demo
-      setStatus({
-        type: 'success',
-        message: 'Message sent successfully! I will get back to you soon.',
-      });
+      // // Simulate successful submission for demo
+      // setStatus({
+      //   type: 'success',
+      //   message: 'Message sent successfully! I will get back to you soon.',
+      // });
 
-      // Reset form after successful submission
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-      });
+      // // Reset form after successful submission
+      // setFormData({
+      //   name: '',
+      //   email: '',
+      //   subject: '',
+      //   message: '',
+      // });
 
       // In a real app with error handling:
       setStatus({
