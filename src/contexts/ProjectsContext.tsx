@@ -19,34 +19,18 @@ export const useProjects = () => {
 };
 
 export const ProjectsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [projects, setProjects] = useState<Project[]>(mockProjects);
+  const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const fetchProjects = async () => {
-    try {
-      setLoading(true);
-      const response = await fetch('/api/projects');
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch projects');
-      }
-      
-      const data = await response.json();
-      setProjects(data);
-      setError(null);
-    } catch (err) {
-      console.error('Error fetching projects:', err);
-      setError('Failed to load projects. Please try again later.');
-      
-      // Fallback to mock data if API fails
-      setProjects(mockProjects);
-    } finally {
-      setLoading(false);
-    }
+    setProjects(mockProjects);
+    setError(null);
+    setLoading(false);
   };
 
   useEffect(() => {
+    // Use local static data in production to avoid API latency
     fetchProjects();
   }, []);
 
