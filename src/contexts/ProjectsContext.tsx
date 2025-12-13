@@ -160,7 +160,8 @@ const mockProjects: Project[] = [
     imageUrl: '/machida.jpeg',
     technologies: ['React', 'Tailwind CSS', 'TypeScript', 'Node.js', 'MongoDB', 'Express', 'Vite'],
     liveUrl: 'https://youtu.be/-umcGdcq40I?si=q2r-87xKW4EDJQVf',
+    live:'https://machida-mma-nabeul.onrender.com',
     featured: true,
-    createdAt: new Date('2025-12-15').toISOString(),
+    createdAt: new Date('2025-12-14').toISOString(),
   } 
 ];
