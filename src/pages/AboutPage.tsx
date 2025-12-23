@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import { Calendar, Map, Mail, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import Profile from '../assets/img/asma.jpg';
+import Profile from '../assets/img/asma1.png';
 import { useTranslation } from '../contexts/LanguageContext';
 
 

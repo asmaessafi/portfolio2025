@@ -5,7 +5,7 @@ import { ArrowRight, Github, Linkedin } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useProjects } from '../contexts/ProjectsContext';
 import ProjectCard from '../components/ProjectCard';
-import Profile from '../assets/img/asma.jpg';
+import Profile from '../assets/img/asma1.png';
 import { useTranslation } from '../contexts/LanguageContext';
 
 const HomePage: React.FC = () => {
