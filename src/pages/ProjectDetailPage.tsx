@@ -5,12 +5,14 @@ import { ArrowLeft, ExternalLink, Github, Calendar, Tag , ArrowUpRight  } from '
 import { useProjects } from '../contexts/ProjectsContext';
 import SEO from '../components/SEO';
 import { Project } from '../types';
+import { useTranslation } from '../contexts/LanguageContext';
 
 const ProjectDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { projects } = useProjects();
   const [project, setProject] = useState<Project | null>(null);
   const navigate = useNavigate();
+  const { t, lang } = useTranslation();
   
   useEffect(() => {
     const foundProject = projects.find(p => p.id === id);
@@ -30,7 +32,8 @@ const ProjectDetailPage: React.FC = () => {
   }
   
   // Format date
-  const formattedDate = new Date(project.createdAt).toLocaleDateString('en-US', {
+  const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
+  const formattedDate = new Date(project.createdAt).toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
   });
@@ -51,7 +54,7 @@ const ProjectDetailPage: React.FC = () => {
           className="inline-flex items-center text-primary-700 hover:text-accent-600 transition-colors mb-8"
         >
           <ArrowLeft size={20} className="mr-2" />
-          Back to Projects
+          {t('projectDetail.back')}
         </Link>
         
         <motion.div
@@ -79,7 +82,7 @@ const ProjectDetailPage: React.FC = () => {
                   </div>
                   {project.featured && (
                     <span className="bg-accent-100 text-accent-700 px-2.5 py-1 rounded-full text-xs font-semibold">
-                      Featured Project
+                      {t('projectDetail.featuredBadge')}
                     </span>
                   )}
                 </div>
@@ -92,7 +95,7 @@ const ProjectDetailPage: React.FC = () => {
               <div className="mb-8">
                 <h2 className="text-xl font-semibold text-primary-800 mb-3 flex items-center">
                   <Tag size={18} className="mr-2 text-accent-600" />
-                  Technologies Used
+                  {t('projectDetail.techTitle')}
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech, index) => (
@@ -115,7 +118,7 @@ const ProjectDetailPage: React.FC = () => {
                     className="flex items-center bg-accent-600 hover:bg-accent-700 text-white font-medium px-6 py-3 rounded-lg transition-colors"
                   >
                     <ExternalLink size={18} className="mr-2" />
-                    View Live Demo
+                    {t('projectDetail.liveDemo')}
                   </a>
                 )}
                 {project.live && (
@@ -126,7 +129,7 @@ const ProjectDetailPage: React.FC = () => {
                     className="flex items-center bg-accent-600 hover:bg-accent-700 text-white font-medium px-6 py-3 rounded-lg transition-colors"
                   >
                     <ArrowUpRight   size={18} className="mr-2" />
-                    Live Version
+                    {t('projectDetail.liveVersion')}
                   </a>
                 )}
                 {project.githubUrl && (
@@ -137,7 +140,7 @@ const ProjectDetailPage: React.FC = () => {
                     className="flex items-center border border-primary-300 bg-white hover:bg-primary-50 text-primary-800 font-medium px-6 py-3 rounded-lg transition-colors"
                   >
                     <Github size={18} className="mr-2" />
-                    View Source Code
+                    {t('projectDetail.viewSource')}
                   </a>
                 )}
               </div>
@@ -147,7 +150,9 @@ const ProjectDetailPage: React.FC = () => {
         
         {/* Project Navigation - Next/Previous */}
         <div className="mt-12">
-          <h3 className="text-lg font-semibold text-primary-800 mb-4">Other Projects</h3>
+          <h3 className="text-lg font-semibold text-primary-800 mb-4">
+            {t('projectDetail.otherProjects')}
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {projects.filter(p => p.id !== project.id).slice(0, 2).map((relatedProject) => (
               <Link

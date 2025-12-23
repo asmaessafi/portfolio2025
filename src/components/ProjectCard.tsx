@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowUpRight  } from 'lucide-react';
 import { Project } from '../types';
+import { useTranslation } from '../contexts/LanguageContext';
 
 interface ProjectCardProps {
   project: Project;
@@ -10,6 +11,7 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const { t } = useTranslation();
   const cardVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i: number) => ({
@@ -28,7 +30,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       initial="hidden"
       animate="visible"
       custom={index}
-      className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
+      className="bg-sky-950 bg-opacity-65 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300"
     >
       <div className="relative">
         {/* Image with overlay */}
@@ -43,8 +45,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         {/* Featured badge */}
         {project.featured && (
           <div className="absolute top-4 right-4">
-            <span className="bg-accent-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-              Featured
+            <span className="bg-sky-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+              {t('projectCard.featured')}
             </span>
           </div>
         )}
@@ -53,11 +55,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       <div className="p-6">
         {/* Title and description */}
         <Link to={`/projects/${project.id}`}>
-          <h3 className="text-xl font-semibold text-primary-800 mb-2 hover:text-accent-600 transition-colors">
+          <h3 className="text-xl font-semibold text-white mb-2 hover:underline transition-colors">
             {project.title}
           </h3>
         </Link>
-        <p className="text-primary-600 mb-4 line-clamp-3">
+        <p className="text-primary-300 mb-4 line-clamp-3">
           {project.description}
         </p>
         
@@ -66,7 +68,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           {project.technologies.map((tech, i) => (
             <span
               key={i}
-              className="text-xs font-medium bg-primary-100 text-primary-700 px-2.5 py-1 rounded-full"
+              className="text-xs font-medium bg-opacity-60 bg-sky-950 text-white px-2.5 py-1 rounded-full"
             >
               {tech}
             </span>
@@ -80,10 +82,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               href={project.liveUrl}
               target="_blank"
               // rel="noopener noreferrer"
-              className="flex items-center text-sm font-medium text-accent-600 hover:text-accent-800 transition-colors"
+              className="flex items-center text-sm font-medium text-teal-300 hover:text-teal-400 hover:underline transition-colors"
             >
               <ExternalLink size={16} className="mr-1" />
-              Live Demo
+              {t('projectCard.liveDemo')}
             </a>
           )}
 
@@ -94,10 +96,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center text-sm font-medium text-accent-600 hover:text-accent-800 transition-colors"
+              className="flex items-center text-sm font-medium text-lime-400 hover:text-lime-500 hover:underline transition-colors"
             >
               <ArrowUpRight size={16} className="mr-1" />
-              Live Version
+              {t('projectCard.liveVersion')}
             </a>
           )}
           {project.githubUrl && (
@@ -105,17 +107,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center text-sm font-medium text-primary-600 hover:text-primary-800 transition-colors"
+              className="flex items-center text-sm font-medium text-primary-400 hover:text-black hover:underline transition-colors"
             >
               <Github size={16} className="mr-1" />
-              Code
+              {t('projectCard.code')}
             </a>
           )}
           <Link
             to={`/projects/${project.id}`}
-            className="ml-auto text-sm font-medium text-primary-600 hover:text-accent-600 transition-colors"
+            className="ml-auto text-sm font-medium text-white hover:underline transition-colors"
           >
-            View Details
+            {t('projectCard.viewDetails')+"..."}
           </Link>
         </div>
       </div>

@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import SkillBar from '../components/SkillBar';
 import { Skill } from '../types';
+import { useTranslation } from '../contexts/LanguageContext';
 
 const SkillsPage: React.FC = () => {
+  const { t } = useTranslation();
   const skillCategories = [
     {
-      name: 'Frontend Development',
-      description: 'Building responsive and interactive user interfaces',
+      name: t('skills.category.frontend'),
+      description: t('skills.category.frontendDesc'),
       icon: '🎨',
       skills: [
         { id: '1', name: 'React', category: 'frontend', level: 5 },
@@ -21,8 +23,8 @@ const SkillsPage: React.FC = () => {
       ],
     },
     {
-      name: 'Backend Development',
-      description: 'Creating robust server-side applications and APIs',
+      name: t('skills.category.backend'),
+      description: t('skills.category.backendDesc'),
       icon: '⚙️',
       skills: [
         { id: '8', name: 'Node.js', category: 'backend', level: 4 },
@@ -33,8 +35,8 @@ const SkillsPage: React.FC = () => {
       ],
     },
     {
-      name: 'Design',
-      description: 'Creating beautiful and functional user experiences',
+      name: t('skills.category.design'),
+      description: t('skills.category.designDesc'),
       icon: '🎭',
       skills: [
         { id: '13', name: 'UI/UX Design', category: 'design', level: 4 },
@@ -42,8 +44,8 @@ const SkillsPage: React.FC = () => {
       ],
     },
     {
-      name: 'Tools & Methodologies',
-      description: 'Supporting the development process with essential tools',
+      name: t('skills.category.tools'),
+      description: t('skills.category.toolsDesc'),
       icon: '🔧',
       skills: [
         { id: '15', name: 'Git & GitHub', category: 'tools', level: 5 },
@@ -53,8 +55,8 @@ const SkillsPage: React.FC = () => {
       ],
     },
     {
-      name: 'Productivity Tools',
-      description: 'Streamlining daily workflows with versatile office applications',
+      name: t('skills.category.productivity'),
+      description: t('skills.category.productivityDesc'),
       icon: '🧩',
       skills: [
         { id: '19', name: 'Microsoft Word', category: 'Productivity Tools', level: 5 },
@@ -67,8 +69,8 @@ const SkillsPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Skills"
-        description="Explore my technical skills and expertise in web development, including frontend, backend, design, and more."
+        title={t('skills.seo.title')}
+        description={t('skills.seo.description')}
         keywords={['skills', 'expertise', 'web development', 'frontend', 'backend', 'design']}
         ogUrl="/skills"
       />
@@ -78,12 +80,13 @@ const SkillsPage: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-12 mt-20"
         >
-          <h1 className="text-4xl font-bold text-primary-900 mb-4 my-8">My Skills & Expertise</h1>
-          <p className="text-lg text-primary-700 max-w-3xl">
-            I've developed a diverse set of skills throughout my career. Here's an overview of my technical expertise
-            and proficiency in various areas of web development.
+          <h1 className="text-4xl font-bold text-white mb-4 my-8">
+            {t('skills.title')}
+          </h1>
+          <p className="text-lg text-primary-100 max-w-3xl ">
+            {t('skills.description')}
           </p>
         </motion.div>
         
@@ -95,15 +98,15 @@ const SkillsPage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
-              className="bg-white rounded-xl shadow-md p-6 md:p-8"
+              className="bg-opacity-15 bg-sky-800 rounded-xl shadow-md p-6 md:p-8"
             >
               <div className="flex items-center mb-6">
                 <span className="text-3xl mr-3" aria-hidden="true">
                   {category.icon}
                 </span>
                 <div>
-                  <h2 className="text-2xl font-bold text-primary-800">{category.name}</h2>
-                  <p className="text-primary-600">{category.description}</p>
+                  <h2 className="text-2xl font-bold text-white">{category.name}</h2>
+                  <p className="text-primary-100">{category.description}</p>
                 </div>
               </div>
               
@@ -122,33 +125,40 @@ const SkillsPage: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-12 bg-gradient-to-r from-primary-50 to-accent-50 rounded-xl shadow-md p-6 md:p-8"
+          className="mt-12 bg-gradient-to-r from-sky-300 to-sky-700 rounded-xl shadow-md p-6 md:p-8"
         >
-          <h2 className="text-2xl font-bold text-primary-800 mb-4">Currently Learning</h2>
-          <p className="text-primary-700 mb-6">
-            I believe in continuous learning and staying up-to-date with the latest technologies.
-            Here are some areas I'm currently focusing on:
+          <h2 className="text-2xl font-bold text-white mb-4">
+            {t('skills.learning.title')}
+          </h2>
+          <p className="text-primary-200 mb-6">
+            {t('skills.learning.intro')}
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-lg p-5 shadow-sm">
-              <h3 className="text-lg font-semibold text-primary-800 mb-2">Web 3.0 Technologies</h3>
-              <p className="text-primary-600">
-                Exploring blockchain, smart contracts, and decentralized applications.
+            <div className="bg-opacity-15 bg-sky-800 rounded-lg p-5 shadow-sm">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {t('skills.learning.web3.title')}
+              </h3>
+              <p className="text-primary-200">
+                {t('skills.learning.web3.text')}
               </p>
             </div>
             
-            <div className="bg-white rounded-lg p-5 shadow-sm">
-              <h3 className="text-lg font-semibold text-primary-800 mb-2">Advanced Animation</h3>
-              <p className="text-primary-600">
-                Mastering complex animations and micro-interactions for enhanced UX.
+            <div className="bg-opacity-15 bg-sky-800 rounded-lg p-5 shadow-sm">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {t('skills.learning.animation.title')}
+              </h3>
+              <p className="text-primary-200">
+                {t('skills.learning.animation.text')}
               </p>
             </div>
             
-            <div className="bg-white rounded-lg p-5 shadow-sm">
-              <h3 className="text-lg font-semibold text-primary-800 mb-2">AI Integration</h3>
-              <p className="text-primary-600">
-                Implementing AI capabilities into web applications for smarter experiences.
+            <div className="bg-opacity-15 bg-sky-800 rounded-lg p-5 shadow-sm">
+              <h3 className="text-lg font-semibold text-white mb-2">
+                {t('skills.learning.ai.title')}
+              </h3>
+              <p className="text-primary-200">
+                {t('skills.learning.ai.text')}
               </p>
             </div>
           </div>

@@ -1,13 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
+import { useTranslation } from '../contexts/LanguageContext';
 
 const PrivacyPolicy = () => {
+  const { t } = useTranslation();
   return (
     <>
       <SEO
-        title="Privacy Policy"
-        description="Privacy Policy for our portfolio website. Learn how we collect, use, and protect your personal information."
+        title={t('privacy.seo.title')}
+        description={t('privacy.seo.description')}
         keywords={['privacy policy', 'data protection', 'personal information']}
         ogUrl="/privacy"
       />
@@ -16,73 +18,86 @@ const PrivacyPolicy = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-8"
+        className="max-w-3xl mx-auto bg-opacity-15 bg-sky-800 rounded-xl shadow-md p-8 mt-20"
       >
-        <h1 className="text-3xl font-bold text-primary-900 mb-6">Privacy Policy</h1>
-        <div className="prose text-primary-700 space-y-6">
+        <h1 className="text-3xl font-bold text-white mb-6">
+          {t('privacy.title')}
+        </h1>
+        <div className="prose text-primary-200 space-y-6">
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">Introduction</h2>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.intro.title')}
+            </h2>
             <p>
-              This Privacy Policy explains how we collect, use, and protect your personal information when you use our website.
-              We are committed to ensuring the privacy and security of your data.
+              {t('privacy.intro.text')}
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">Information We Collect</h2>
-            <p>We collect information that you provide directly to us, including:</p>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.collect.title')}
+            </h2>
+            <p>{t('privacy.collect.text')}</p>
             <ul className="list-disc pl-6 mt-2 space-y-2">
-              <li>Name and email address when you contact us</li>
-              <li>Messages and communications you send through our contact form</li>
-              <li>Usage data and analytics information</li>
+              <li>{t('privacy.collect.item1')}</li>
+              <li>{t('privacy.collect.item2')}</li>
+              <li>{t('privacy.collect.item3')}</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">How We Use Your Information</h2>
-            <p>We use the collected information to:</p>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.use.title')}
+            </h2>
+            <p>{t('privacy.use.text')}</p>
             <ul className="list-disc pl-6 mt-2 space-y-2">
-              <li>Respond to your inquiries and communications</li>
-              <li>Improve our website and services</li>
-              <li>Send you updates and newsletters (with your consent)</li>
-              <li>Comply with legal obligations</li>
+              <li>{t('privacy.use.item1')}</li>
+              <li>{t('privacy.use.item2')}</li>
+              <li>{t('privacy.use.item3')}</li>
+              <li>{t('privacy.use.item4')}</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">Data Protection</h2>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.protect.title')}
+            </h2>
             <p>
-              We implement appropriate security measures to protect your personal information against unauthorized access,
-              alteration, disclosure, or destruction. Your data is stored securely and accessed only by authorized personnel.
+              {t('privacy.protect.text')}
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">Your Rights</h2>
-            <p>You have the right to:</p>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.rights.title')}
+            </h2>
+            <p>{t('privacy.rights.text')}</p>
             <ul className="list-disc pl-6 mt-2 space-y-2">
-              <li>Access your personal information</li>
-              <li>Request correction of inaccurate data</li>
-              <li>Request deletion of your data</li>
-              <li>Withdraw your consent at any time</li>
+              <li>{t('privacy.rights.item1')}</li>
+              <li>{t('privacy.rights.item2')}</li>
+              <li>{t('privacy.rights.item3')}</li>
+              <li>{t('privacy.rights.item4')}</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">Contact Us</h2>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.contact.title')}
+            </h2>
             <p>
-              If you have any questions about this Privacy Policy, please contact us at{' '}
-              <a href="mailto:asmaessafi137@gmail.com" className="text-accent-600 hover:text-accent-700">
+              {t('privacy.contact.text')}{' '}
+              <a href="mailto:asmaessafi137@gmail.com" className="text-sky-500 hover:text-sky-600">
                 asmaessafi137@gmail.com
               </a>
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-primary-800 mb-3">Updates to This Policy</h2>
+            <h2 className="text-xl font-semibold text-sky-600 mb-3">
+              {t('privacy.updates.title')}
+            </h2>
             <p>
-              We may update this Privacy Policy from time to time. The latest version will always be posted on this page,
-              with the effective date clearly displayed.
+              {t('privacy.updates.text')}
             </p>
           </section>
         </div>

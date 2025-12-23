@@ -34,6 +34,7 @@ function App() {
   return (
     <HelmetProvider>
       <Router>
+    
         <AnimatePresence mode="wait">
            <ScrollToTop />
           <Routes>

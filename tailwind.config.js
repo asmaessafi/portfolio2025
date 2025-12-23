@@ -1,8 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  
   theme: {
     extend: {
+      scrollbar: ['hidden'],
       colors: {
         primary: {
           50: '#f8fafc',
@@ -71,4 +73,5 @@ export default {
     },
   },
   plugins: [],
+  
 };

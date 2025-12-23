@@ -18,11 +18,11 @@ const SkillBar: React.FC<SkillBarProps> = ({ skill, index }) => {
       case 'backend':
         return 'bg-primary-600';
       case 'design':
-        return 'bg-success-500';
+        return 'bg-pink-500';
       case 'tools':
-        return 'bg-warning-500';
+        return 'bg-success-500';
       default:
-        return 'bg-primary-500';
+        return 'bg-purple-600';
     }
   };
   
@@ -41,10 +41,10 @@ const SkillBar: React.FC<SkillBarProps> = ({ skill, index }) => {
   return (
     <div className="mb-4">
       <div className="flex justify-between items-center mb-1">
-        <span className="text-sm font-medium text-primary-700">{skill.name}</span>
-        <span className="text-xs text-primary-500">{skill.level}/5</span>
+        <span className="text-sm font-medium text-white">{skill.name}</span>
+        <span className="text-xs text-primary-300">{skill.level}/5</span>
       </div>
-      <div className="h-2.5 bg-primary-200 rounded-full overflow-hidden">
+      <div className="h-2.5 bg-sky-100 bg-opacity-35 rounded-full overflow-hidden">
         <motion.div
           variants={barVariants}
           initial="hidden"

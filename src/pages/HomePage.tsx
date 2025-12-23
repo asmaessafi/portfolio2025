@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin } from 'lucide-react';
@@ -6,24 +6,26 @@ import SEO from '../components/SEO';
 import { useProjects } from '../contexts/ProjectsContext';
 import ProjectCard from '../components/ProjectCard';
 import Profile from '../assets/img/asma.jpg';
+import { useTranslation } from '../contexts/LanguageContext';
 
 const HomePage: React.FC = () => {
   const { projects, loading } = useProjects();
   const featuredProjects = projects.filter(project => project.featured).slice(0, 3);
-  
+  const { t } = useTranslation();
+
   const socialLinks = [
     { icon: <Github size={24} />, href: 'https://github.com/asmaessafi', label: 'GitHub' },
     { icon: <Linkedin size={24} />, href: 'https://linkedin.com/in/asma-essafi-a60a43331/', label: 'LinkedIn' }
-    ];
+  ];
 
   return (
     <>
-      <SEO 
-        title="Home" 
-        description="Welcome to my portfolio - I'm a passionate web developer specializing in creating modern, user-friendly applications."
+      <SEO
+        title={t('home.seo.title')}
+        description={t('home.seo.description')}
         ogUrl="/"
       />
-      
+
       {/* Hero Section */}
       <section className="pt-16 md:pt-24 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
@@ -34,32 +36,46 @@ const HomePage: React.FC = () => {
               transition={{ duration: 0.5 }}
               className="space-y-6"
             >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-900 leading-tight">
-                Hi, I'm <span className="text-accent-600">ASMA ESSAFI</span>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                {t('home.hero.headingPrefix')}{' '}
+                <span className="text-sky-600">ASMA ESSAFI</span>
                 <br />
-                Web Developer & Designer
+                {t('home.hero.role')}
               </h1>
-              <p className="text-lg text-primary-700 max-w-2xl">
-                I create elegant, responsive, and user-friendly web applications using modern technologies. 
-                With a focus on both functionality and aesthetics, I deliver solutions that make an impact.
+              <p className="text-lg text-white max-w-2xl">
+                {t('home.hero.description.line1')}{' '}
+                {t('home.hero.description.line2')}
               </p>
-              
+
               <div className="flex flex-wrap gap-4">
-                <Link 
+
+                <Link
                   to="/projects"
-                  className="px-6 py-3 bg-accent-600 hover:bg-accent-700 text-white font-medium rounded-lg transition-colors flex items-center"
+                  className="px-6 py-3 font-medium transition-colors flex items-center"
                 >
-                  View My Work
-                  <ArrowRight size={18} className="ml-2" />
+                  <button
+                    className="bg-gradient-to-r from-sky-600 via-sky-500 to-sky-700 hover:from-sky-700 hover:via-sky-600 hover:to-sky-800 text-white font-bold px-10 py-5 rounded-2xl shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-[1.03] active:scale-95 transition-all duration-500 group text-lg flex items-center mx-auto">
+                    {t('home.hero.cta.viewWork')}
+                    <ArrowRight className="ml-4 h-6 w-6 transition-transform group-hover:translate-x-2 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
+                  </button>
+
                 </Link>
-                <Link 
+                <Link
                   to="/contact"
-                  className="px-6 py-3 bg-white hover:bg-primary-50 text-primary-800 font-medium rounded-lg border border-primary-300 transition-colors"
+                  className="px-6 py-3 text-white font-medium rounded-lg "
                 >
-                  Get in Touch
+                  <div className="relative inline-flex  group">
+                    <div
+                      className="absolute transitiona-all duration-1000 opacity-70 -inset-px bg-gradient-to-r from-sky-600 via-sky-500 to-sky-700 hover:from-sky-700 hover:via-sky-600 hover:to-sky-800 rounded-xl blur-lg group-hover:opacity-100 group-hover:-inset-1 group-hover:duration-200 ">
+                    </div>
+                    <button
+                      className="relative inline-flex items-center justify-center px-8 py-4 text-lg hover:scale-[1.03] font-bold text-white transition-all duration-200 bg-transparent  rounded-xl"
+                      role="button">{t('home.hero.cta.contact')}
+                    </button>
+                  </div>
                 </Link>
               </div>
-              
+
               <div className="flex space-x-4 pt-2">
                 {socialLinks.map((link, index) => (
                   <motion.a
@@ -67,7 +83,7 @@ const HomePage: React.FC = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary-700 hover:text-accent-600 transition-colors"
+                    className="text-sky-600 hover:text-white transition-colors"
                     aria-label={link.label}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
@@ -78,7 +94,7 @@ const HomePage: React.FC = () => {
               </div>
             </motion.div>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -87,32 +103,34 @@ const HomePage: React.FC = () => {
           >
             <div className="relative">
               <div className="w-full h-[500px] rounded-2xl overflow-hidden">
-                <img 
+                <img
                   src={Profile}
-                  alt="Profile" 
+                  alt="Profile"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-accent-500 rounded-full mix-blend-multiply filter blur-2xl opacity-60 animate-blob"></div>
+              <div className="absolute -bottom-6 -left-6 w-48 h-48 bg-sky-500 rounded-full mix-blend-multiply filter blur-2xl opacity-60 animate-blob"></div>
               <div className="absolute -top-6 -right-6 w-48 h-48 bg-primary-500 rounded-full mix-blend-multiply filter blur-2xl opacity-60 animate-blob animation-delay-2000"></div>
             </div>
           </motion.div>
         </div>
       </section>
-      
+
       {/* Featured Projects Section */}
-      <section className="py-16 bg-white rounded-2xl shadow-sm">
+      <section className="py-16 bg-opacity-15 bg-sky-800 rounded-2xl shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-primary-800 mb-4">Featured Projects</h2>
-            <p className="text-primary-600 max-w-2xl mx-auto">
-              Here are some of my recent projects that showcase my skills and passion for creating exceptional web applications.
+            <h2 className="text-3xl font-bold text-sky-600 mb-4">
+              {t('home.featured.title')}
+            </h2>
+            <p className="text-white max-w-2xl mx-auto">
+              {t('home.featured.description')}
             </p>
           </div>
-          
+
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent-600"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-sky-600"></div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -121,19 +139,22 @@ const HomePage: React.FC = () => {
               ))}
             </div>
           )}
-          
+
           <div className="text-center mt-12">
             <Link
               to="/projects"
-              className="inline-flex items-center px-6 py-3 bg-primary-100 hover:bg-primary-200 text-primary-800 font-medium rounded-lg transition-colors"
+              className="inline-flex items-center  "
             >
-              View All Projects
-              <ArrowRight size={18} className="ml-2" />
+              <button className="bg-gradient-to-r from-sky-600 via-sky-500 to-sky-700 hover:from-sky-700 hover:via-sky-600 hover:to-sky-800 text-white font-bold px-6 py-3 rounded-2xl shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-[1.03] active:scale-95 transition-all duration-500 group text-lg flex items-center mx-auto">
+                {t('home.featured.viewAll')}
+                <ArrowRight className="ml-4 h-6 w-6 transition-transform group-hover:translate-x-2 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
+              </button>
             </Link>
+
           </div>
         </div>
       </section>
-      
+
       {/* About/Skills Quick Section */}
       <section className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -142,95 +163,108 @@ const HomePage: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-white rounded-xl shadow-md p-8"
+            className="bg-opacity-15 bg-sky-800 rounded-xl shadow-md p-8"
           >
-            <h3 className="text-2xl font-bold text-primary-800 mb-4">About Me</h3>
-            <p className="text-primary-700 mb-6">I am a dedicated web developer specializing in the MERN stack,
-               with a strong focus on building responsive, user‑friendly applications. 
-               Leveraging my background in design and keen attention to detail, 
-               I combine technical expertise with creative vision to deliver solutions that are both functional and visually compelling.
+            <h3 className="text-2xl font-bold text-sky-800 mb-4">
+              {t('home.aboutQuick.title')}
+            </h3>
+            <p className="text-white mb-6">
+              {t('home.aboutQuick.text')}
             </p>
             <Link
               to="/about"
-              className="flex items-center text-accent-600 hover:text-accent-800 font-medium transition-colors"
+              className="flex items-center text-sky-600 hover:text-sky-700 
+         font-medium transition duration-300 
+         hover:shadow-xl hover:scale-105 
+         rounded-lg px-4 py-2 cursor-pointer mt-8"
             >
-              Learn more about me
+              {t('home.aboutQuick.link')}
               <ArrowRight size={18} className="ml-2" />
             </Link>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-white rounded-xl shadow-md p-8"
+            className="bg-opacity-15 bg-sky-800 rounded-xl shadow-md p-8"
           >
-            <h3 className="text-2xl font-bold text-primary-800 mb-4">My Expertise</h3>
-            <ul className="space-y-3 text-primary-700">
+            <h3 className="text-2xl font-bold text-sky-800 mb-4">
+              {t('home.expertiseQuick.title')}
+            </h3>
+            <ul className="space-y-3 text-white">
               <li className="flex items-start">
-                <span className="inline-flex items-center justify-center w-6 h-6 bg-accent-100 text-accent-700 rounded-full mr-3">
+                <span className="inline-flex items-center justify-center w-6 h-6 bg-sky-100 text-sky-700 rounded-full mr-3">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                 </span>
-                Frontend Development (React, Next.js, Tailwind CSS)
+                {t('home.expertiseQuick.frontend')}
               </li>
               <li className="flex items-start">
-                <span className="inline-flex items-center justify-center w-6 h-6 bg-accent-100 text-accent-700 rounded-full mr-3">
+                <span className="inline-flex items-center justify-center w-6 h-6 bg-sky-100 text-sky-700 rounded-full mr-3">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                 </span>
-                Backend Development (Node.js, Express, MongoDB)
+                {t('home.expertiseQuick.backend')}
               </li>
               <li className="flex items-start">
-                <span className="inline-flex items-center justify-center w-6 h-6 bg-accent-100 text-accent-700 rounded-full mr-3">
+                <span className="inline-flex items-center justify-center w-6 h-6 bg-sky-100 text-sky-700 rounded-full mr-3">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                 </span>
-                Responsive UI/UX Design
+                {t('home.expertiseQuick.uiux')}
               </li>
               <li className="flex items-start">
-                <span className="inline-flex items-center justify-center w-6 h-6 bg-accent-100 text-accent-700 rounded-full mr-3">
+                <span className="inline-flex items-center justify-center w-6 h-6 bg-sky-100 text-sky-700 rounded-full mr-3">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                 </span>
-                API Development and Integration
+                {t('home.expertiseQuick.api')}
               </li>
             </ul>
             <Link
               to="/skills"
-              className="flex items-center text-accent-600 hover:text-accent-800 font-medium transition-colors mt-6"
+              className="flex items-center text-sky-600 hover:text-sky-700 
+         font-medium transition duration-300 
+         hover:shadow-xl hover:scale-105 
+         rounded-lg px-4 py-2 cursor-pointer mt-6"
             >
-              View all my skills
+              {t('home.expertiseQuick.link')}
               <ArrowRight size={18} className="ml-2" />
             </Link>
           </motion.div>
         </div>
       </section>
-      
+
       {/* CTA Section */}
       <section className="py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 0.9, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bg-gradient-to-r from-primary-800 to-primary-900 rounded-2xl p-8 md:p-12 text-center"
+          className="bg-gradient-to-r from-sky-300 to-sky-700 bg-opacity-35 rounded-2xl p-8 md:p-12 text-center md:mx-24"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Ready to Work Together?</h2>
-          <p className="text-primary-200 max-w-2xl mx-auto mb-8">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            {t('home.cta.title')}
+          </h2>
+          <p className="text-white max-w-2xl mx-auto mb-8">
+            {t('home.cta.text')}
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center px-6 py-3 bg-accent-600 hover:bg-accent-700 text-white font-medium rounded-lg transition-colors"
+            className="inline-flex items-center"
           >
-            Let's Connect
-            <ArrowRight size={18} className="ml-2" />
+            <button
+              className="bg-gradient-to-r from-primary-200 via-white to-primary-300 hover:from-primary-300 hover:via-primary-100 hover:to-primary-400 text-sky-600 font-bold px-7 py-3 rounded-2xl shadow-xl  hover:shadow-sky-700 hover:scale-[1.03] active:scale-95 transition-all duration-500 group text-lg flex items-center mx-auto">
+              {t('home.cta.button')}
+              <ArrowRight className="ml-4 h-6 w-6 transition-transform group-hover:translate-x-2 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
+            </button>
           </Link>
         </motion.div>
       </section>
